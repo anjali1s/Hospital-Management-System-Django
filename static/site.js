@@ -1,14 +1,28 @@
-```css
-/* Scroll reveal animation */
 
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity .7s ease, transform .7s ease;
-}
+document.addEventListener("DOMContentLoaded", () => {
 
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-```
+    const sections = document.querySelectorAll(
+        ".top, .quick, .about, #departments, #doctors, #facilities, .service-grid, .process, .cta"
+    );
+
+    const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.1
+    });
+
+    sections.forEach(section => {
+        section.classList.add("reveal");
+        observer.observe(section);
+    });
+
+});

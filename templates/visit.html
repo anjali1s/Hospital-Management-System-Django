@@ -1,0 +1,377 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+
+<div class="visit-page">
+
+    <!-- VISIT HEADER -->
+    <section class="visit-heading">
+        <div>
+            <span class="visit-label">PATIENT ENCOUNTER</span>
+            <h1>Visit: {{ a.patient }}</h1>
+            <p>
+                {{ a.doctor }} · {{ a.date }} ·
+                {{ a.time|time:"H:i" }}
+            </p>
+        </div>
+
+        <span class="badge {{ a.status }}">
+            {{ a.get_status_display }}
+        </span>
+    </section>
+
+
+    <!-- PATIENT DETAILS AND MEDICAL HISTORY -->
+    {% if user.role == "doctor" %}
+
+        {% with h=a.patient.medicalhistory %}
+
+        <section class="visit-section">
+
+            <div class="visit-section-heading">
+                <div>
+                    <span class="visit-label">PATIENT PROFILE</span>
+                    <h2>Patient Details & Medical History</h2>
+                </div>
+            </div>
+
+            <div class="patient-info-grid">
+
+                <div class="info-box">
+                    <span>Patient Name</span>
+                    <strong>{{ a.patient }}</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Date of Birth</span>
+                    <strong>{{ a.patient.date_of_birth|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Gender</span>
+                    <strong>{{ a.patient.get_gender_display }}</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Blood Group</span>
+                    <strong>{{ a.patient.blood_group|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Phone Number</span>
+                    <strong>{{ a.patient.user.phone|default:"Not provided" }}</strong>
+                </div>
+
+                <div class="info-box">
+                    <span>Emergency Contact</span>
+                    <strong>{{ a.patient.emergency_phone|default:"Not provided" }}</strong>
+                </div>
+
+            </div>
+
+            <div class="medical-history-grid">
+
+                <div class="medical-info">
+                    <span>ALLERGIES</span>
+                    <p>{{ h.allergies|default:"Not provided" }}</p>
+                </div>
+
+                <div class="medical-info">
+                    <span>CURRENT MEDICATIONS</span>
+                    <p>{{ h.medications|default:"Not provided" }}</p>
+                </div>
+
+                <div class="medical-info">
+                    <span>MEDICAL CONDITIONS</span>
+                    <p>{{ h.conditions|default:"Not provided" }}</p>
+                </div>
+
+                <div class="medical-info">
+                    <span>PREVIOUS SURGERIES</span>
+                    <p>{{ h.surgeries|default:"Not provided" }}</p>
+                </div>
+
+                <div class="medical-info">
+                    <span>FAMILY HISTORY</span>
+                    <p>{{ h.family_history|default:"Not provided" }}</p>
+                </div>
+
+                <div class="medical-info">
+                    <span>SMOKING & ALCOHOL</span>
+                    <p>{{ h.habits|default:"Not provided" }}</p>
+                </div>
+
+            </div>
+
+            <div class="patient-address">
+                <span>RESIDENTIAL ADDRESS</span>
+                <p>
+                    {{ a.patient.address|default:"" }},
+                    {{ a.patient.city|default:"" }},
+                    {{ a.patient.state|default:"" }}
+                    {{ a.patient.pin_code|default:"" }}
+                </p>
+            </div>
+
+            <p class="patient-emergency">
+                Emergency Contact Name:
+                <strong>{{ a.patient.emergency_name|default:"Not provided" }}</strong>
+            </p>
+
+        </section>
+
+        {% endwith %}
+
+    {% endif %}
+
+
+    <!-- PATIENT VITALS -->
+    {% if vitals %}
+
+        <section class="visit-section">
+
+            <div class="visit-section-heading">
+                <div>
+                    <span class="visit-label">HEALTH MONITORING</span>
+                    <h2>Patient Vitals</h2>
+                </div>
+            </div>
+
+            <div class="vitals-grid">
+
+                {% for v in vitals %}
+
+                    <div class="vital-card">
+
+                        <span>Recorded: {{ v.recorded }}</span>
+
+                        <div class="vital-values">
+
+                            <div>
+                                <small>Blood Pressure</small>
+                                <strong>{{ v.systolic }}/{{ v.diastolic }}</strong>
+                                <small>mmHg</small>
+                            </div>
+
+                            <div>
+                                <small>Pulse</small>
+                                <strong>{{ v.pulse }}</strong>
+                                <small>bpm</small>
+                            </div>
+
+                            <div>
+                                <small>Temperature</small>
+                                <strong>{{ v.temperature }}</strong>
+                                <small>°C</small>
+                            </div>
+
+                            <div>
+                                <small>SpO₂</small>
+                                <strong>{{ v.spo2 }}%</strong>
+                            </div>
+
+                            <div>
+                                <small>BMI</small>
+                                <strong>{{ v.bmi }}</strong>
+                            </div>
+
+                        </div>
+
+                        {% if v.needs_review %}
+                            <span class="vital-warning">Needs review</span>
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- CONSULTATION AND PRESCRIPTION -->
+    {% if consult %}
+        {% include "prescription.html" %}
+    {% endif %}
+
+
+    <!-- INVOICE AND PAYMENTS -->
+    {% if invoice %}
+
+        <section class="card visit-section">
+
+            <span class="visit-label">BILLING</span>
+            <h2>Invoice INV-{{ invoice.pk }}</h2>
+
+            <div class="invoice-info">
+                <div>
+                    <span>Description</span>
+                    <strong>{{ invoice.description }}</strong>
+                </div>
+
+                <div>
+                    <span>Total Amount</span>
+                    <strong>₹{{ invoice.amount }}</strong>
+                </div>
+
+                <div>
+                    <span>Balance</span>
+                    <strong>₹{{ invoice.balance }}</strong>
+                </div>
+
+                <div>
+                    <span>Status</span>
+                    <strong>{{ invoice.status }}</strong>
+                </div>
+            </div>
+
+            <h3>Payment History</h3>
+
+            <div class="history-list">
+
+                {% for p in invoice.payments.all %}
+
+                    <div class="history-item">
+                        <div>
+                            <strong>Receipt #{{ p.pk }}</strong>
+                            <p>{{ p.method }} · {{ p.created }}</p>
+                        </div>
+
+                        <div>
+                            <strong>₹{{ p.amount }}</strong>
+
+                            {% if user.role == "receptionist" or user.role == "admin" or user.role == "patient" %}
+                                <a href="{% url 'receipt' p.pk %}">View Receipt</a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- FORMS -->
+    {% for kind, form in forms.items %}
+
+        <form method="post" class="card visit-form">
+
+            {% csrf_token %}
+
+            <input type="hidden" name="kind" value="{{ kind }}">
+
+            <h2>
+                {% if kind == "consult" %}
+                    Consultation Details
+                {% elif kind == "vitals" %}
+                    Record Patient Vitals
+                {% elif kind == "invoice" %}
+                    Create Invoice
+                {% else %}
+                    Record Payment
+                {% endif %}
+            </h2>
+
+            {{ form.as_p }}
+
+            {% if kind == "consult" %}
+
+                <h2>Prescribed Medicines</h2>
+
+                {{ medicines.management_form }}
+                {{ medicines.non_form_errors }}
+
+                {% for f in medicines %}
+                    <fieldset>
+                        {{ f.as_p }}
+                    </fieldset>
+                {% endfor %}
+
+                <p class="form-note">
+                    Check carefully: a finalised consultation cannot be edited.
+                </p>
+
+            {% endif %}
+
+            <button type="submit">
+                {% if kind == "consult" %}
+                    Finalise Consultation
+                {% elif kind == "vitals" %}
+                    Save Vitals
+                {% elif kind == "invoice" %}
+                    Create Invoice
+                {% else %}
+                    Record Payment
+                {% endif %}
+            </button>
+
+        </form>
+
+    {% endfor %}
+
+
+    <!-- PREVIOUS VISITS -->
+    {% if history %}
+
+        <section class="visit-section">
+
+            <span class="visit-label">MEDICAL RECORDS</span>
+            <h2>Previous Visit History</h2>
+
+            <div class="history-list">
+
+                {% for c in history %}
+
+                    <div class="history-item">
+
+                        <div class="history-date">
+                            <span>VISIT DATE</span>
+                            <strong>{{ c.created|date:"d M Y" }}</strong>
+                        </div>
+
+                        <div class="history-details">
+
+                            <h3>{{ c.diagnosis }}</h3>
+
+                            <p>
+                                <strong>Allergies:</strong>
+                                {{ c.allergies|default:"Not provided" }}
+                            </p>
+
+                            <div class="history-medicines">
+                                <strong>Prescribed Medicines</strong>
+
+                                {% for m in c.medicines.all %}
+                                    <span>
+                                        {{ m.name }} · {{ m.dosage }}
+                                    </span>
+                                {% empty %}
+                                    <span>No medicines recorded.</span>
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+
+{% block body %}
+
+<section class="form-page">
+
+    <div class="form-heading">
+        <span class="form-icon">✚</span>
+
+        <div>
+            <h1>{{ title }}</h1>
+
+            {% if note %}
+                <p>{{ note }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="post" class="card shared-form">
+
+        {% csrf_token %}
+
+        {% if forms %}
+            {% for f in forms %}
+                {{ f.as_p }}
+            {% endfor %}
+        {% elif form %}
+            {{ form.as_p }}
+        {% endif %}
+
+        <button type="submit">{{ title }}</button>
+
+    </form>
+
+</section>
+
+{% endblock %}

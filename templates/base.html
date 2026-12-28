@@ -1,0 +1,111 @@
+
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Smart Healthcare</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+
+    <link rel="stylesheet" href="{% static 'app.css' %}">
+    <script src="{% static 'app.js' %}" defer></script>
+</head>
+
+<body class="{% if user.is_authenticated %}app{% endif %}">
+
+    <div class="loader" aria-hidden="true">
+        <i></i>
+    </div>
+
+    <header>
+
+        <a class="brand" href="/">✚ Smart Healthcare</a>
+
+        <button type="button" class="menu" aria-label="Menu" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav>
+
+            {% if user.is_authenticated %}
+
+                <div class="nav-links">
+
+                    <a href="/">Dashboard</a>
+
+                    {% if user.role == "patient" %}
+                        <a href="{% url 'history' %}">My details</a>
+                    {% endif %}
+
+                    {% if user.role == "patient" or user.role == "receptionist" or user.role == "admin" %}
+                        <a href="{% url 'book' %}">Book appointment</a>
+                        <a href="{% url 'receipts' %}">Receipts</a>
+                    {% endif %}
+
+                    {% if user.role == "receptionist" or user.role == "admin" %}
+                        <a href="{% url 'register' %}">Register patient</a>
+                    {% endif %}
+
+                    {% if user.is_staff %}
+                        <a href="/admin/">Manage staff</a>
+                    {% endif %}
+
+                    <a href="{% url 'password' %}">Change password</a>
+
+                </div>
+
+                <div class="sidebar-bottom">
+
+                    <div class="profile">
+
+                        <b>{{ user.get_full_name|default:user.username|first|upper }}</b>
+
+                        <span>
+                            {{ user.get_full_name|default:user.username }}
+                            <br>
+                            <small>{{ user.get_role_display }}</small>
+                        </span>
+
+                    </div>
+
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Log out</button>
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <div class="nav-links">
+                    <a href="/#services">Services</a>
+                    <a href="/#facilities">Facilities</a>
+                    <a href="/#doctors">Doctors</a>
+                    <a href="/#contact">Contact</a>
+                    <a href="{% url 'login' %}">Log in</a>
+                    <a href="{% url 'register' %}">Register</a>
+                </div>
+
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        {% for m in messages %}
+            <p class="toast {{ m.tags }}" role="status">{{ m }}</p>
+        {% endfor %}
+
+        {% block body %}
+        {% endblock %}
+
+    </main>
+
+</body>
+</html>

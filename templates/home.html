@@ -1,0 +1,261 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+<link rel="stylesheet" href="{% static 'site.css' %}">
+
+<div class="site">
+
+<!-- TOP ALERT -->
+<div class="alert">
+    <span>✦ Your health, our priority — Appointments are open</span>
+    <a href="tel:112">Emergency: 112</a>
+</div>
+
+<!-- HERO -->
+<section class="top">
+    <div class="hero-content">
+        <span class="eyebrow">WELCOME TO SMART HEALTHCARE</span>
+        <h1>Better healthcare.<br><span>Brighter lives.</span></h1>
+        <p>
+            Compassionate care, experienced doctors and modern
+            medical facilities — all in one place.
+        </p>
+
+        <div class="hero-actions">
+            <a href="{% url 'register' %}" class="btn">Book an Appointment ↗</a>
+            <a href="#departments" class="secondary-btn">Explore Services</a>
+        </div>
+
+        <label class="find">
+            Find a doctor or speciality
+            <input type="search" id="finder"
+                   placeholder="Search doctors or departments...">
+        </label>
+    </div>
+
+    <div class="hero-visual">
+        <img src="{% static 'img/hospital.jpg' %}"
+             alt="Modern hospital building">
+        <div class="floating-card">
+            <span>✚</span>
+            <div>
+                <strong>Complete Care</strong>
+                <small>For every stage of life</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK SERVICES -->
+<section class="quick">
+    <a href="{% url 'register' %}">
+        <b>01</b><span>Book Appointment</span>
+    </a>
+    <a href="#doctors">
+        <b>02</b><span>Find a Doctor</span>
+    </a>
+    <a href="{% url 'login' %}">
+        <b>03</b><span>Patient Portal</span>
+    </a>
+    <a href="#facilities">
+        <b>04</b><span>Our Facilities</span>
+    </a>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="wrap about">
+    <div class="about-image">
+        <img src="{% static 'img/doctor-care.jpg' %}"
+             alt="Doctor providing patient care">
+        <div class="image-tag">Care beyond treatment</div>
+    </div>
+
+    <div class="about-content">
+        <span class="eyebrow">ABOUT OUR HOSPITAL</span>
+        <h2>Healthcare that puts people first.</h2>
+        <p>
+            We are committed to providing accessible, reliable
+            and patient-focused healthcare through experienced
+            medical professionals and modern facilities.
+        </p>
+        <div class="about-points">
+            <span>✓ Patient-centred care</span>
+            <span>✓ Experienced medical professionals</span>
+            <span>✓ Modern diagnostic facilities</span>
+            <span>✓ Coordinated treatment and follow-up</span>
+        </div>
+        <a href="#facilities" class="text-link">Explore our facilities →</a>
+    </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section class="wrap section-light" id="departments">
+    <div class="section-heading">
+        <span class="eyebrow">OUR SPECIALITIES</span>
+        <h2>Care across every speciality</h2>
+        <p>Find the right medical department for your healthcare needs.</p>
+    </div>
+
+    <div class="tiles">
+        {% regroup doctors|dictsort:"department" by department as groups %}
+        {% for g in groups %}
+        <a href="#doctors" class="speciality" data-find="{{ g.grouper }}">
+            <span>✚</span>
+            <h3>{{ g.grouper }}</h3>
+            <small>Explore specialists →</small>
+        </a>
+        {% empty %}
+        <p>Specialities will appear once doctors are added.</p>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="wrap" id="doctors">
+    <div class="section-heading">
+        <span class="eyebrow">OUR MEDICAL TEAM</span>
+        <h2>Meet our experienced doctors</h2>
+        <p>Connect with medical professionals for your care.</p>
+    </div>
+
+    <div class="grid">
+        {% for d in doctors %}
+        <article class="card doc" data-doc>
+            <div class="doctor-avatar">
+                {{ d.user.first_name|default:d.user.username|first|upper }}
+            </div>
+            <span class="doctor-label">MEDICAL SPECIALIST</span>
+            <h3>Dr. {{ d.user.get_full_name|default:d.user.username }}</h3>
+            <p>{{ d.department }}</p>
+            <small>Available: {{ d.start|time:"H:i" }} – {{ d.end|time:"H:i" }}</small>
+            <a class="btn" href="{% url 'login' %}">Book Appointment →</a>
+        </article>
+        {% empty %}
+        <p>Doctor profiles will appear once the hospital adds them.</p>
+        {% endfor %}
+    </div>
+    <p id="none" hidden>No doctor matches your search.</p>
+</section>
+
+<!-- FACILITIES -->
+<section class="wrap section-light" id="facilities">
+    <div class="section-heading">
+        <span class="eyebrow">HOSPITAL INFRASTRUCTURE</span>
+        <h2>Facilities designed around your care</h2>
+        <p>Modern infrastructure supporting safe and coordinated treatment.</p>
+    </div>
+
+    <div class="facility-grid">
+        <article class="facility">
+            <img src="{% static 'img/emergency.jpg' %}" alt="Emergency department">
+            <div><span>24/7 SUPPORT</span><h3>Emergency Care</h3>
+            <p>Immediate medical attention for urgent situations.</p></div>
+        </article>
+
+        <article class="facility">
+            <img src="{% static 'img/icu.jpg' %}" alt="Intensive care unit">
+            <div><span>CRITICAL CARE</span><h3>Intensive Care Unit</h3>
+            <p>Specialized monitoring and critical patient care.</p></div>
+        </article>
+
+        <article class="facility">
+            <img src="{% static 'img/labb.jpg' %}" alt="Diagnostic laboratory">
+            <div><span>DIAGNOSTICS</span><h3>Diagnostic Laboratory</h3>
+            <p>Laboratory testing to support clinical decisions.</p></div>
+        </article>
+
+        <article class="facility">
+            <img src="{% static 'img/pharmacyy.jpg' %}" alt="Hospital pharmacy">
+            <div><span>MEDICINES</span><h3>In-house Pharmacy</h3>
+            <p>Convenient access to prescribed medicines.</p></div>
+        </article>
+
+        <article class="facility">
+            <img src="{% static 'img/wardd.jpg' %}" alt="Patient ward">
+            <div><span>INPATIENT CARE</span><h3>Patient Rooms & Wards</h3>
+            <p>Comfortable spaces for admitted patients.</p></div>
+        </article>
+
+        <article class="facility">
+            <img src="{% static 'img/radiology.jpg' %}" alt="Medical imaging facility">
+            <div><span>IMAGING</span><h3>Radiology & Imaging</h3>
+            <p>Imaging services such as X-ray and diagnostic scans.</p></div>
+        </article>
+    </div>
+</section>
+
+<!-- OTHER SERVICES -->
+<section class="wrap">
+    <div class="section-heading">
+        <span class="eyebrow">MORE SERVICES</span>
+        <h2>Everything for your healthcare journey</h2>
+    </div>
+
+    <div class="service-grid">
+        <article><b>♡</b><h3>Preventive Care</h3><p>Routine health check-ups and wellness guidance.</p></article>
+        <article><b>⌂</b><h3>Ambulance Support</h3><p>Emergency transport coordination.</p></article>
+        <article><b>✚</b><h3>Nursing Care</h3><p>Professional patient monitoring and assistance.</p></article>
+        <article><b>▤</b><h3>Digital Medical Records</h3><p>Access prescriptions and medical history through your account.</p></article>
+        <article><b>◷</b><h3>Follow-up Care</h3><p>Manage appointments and continuing treatment.</p></article>
+        <article><b>♧</b><h3>Patient Assistance</h3><p>Support with registration and hospital services.</p></article>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="wrap process" id="services">
+    <div class="section-heading">
+        <span class="eyebrow">SIMPLE & CONVENIENT</span>
+        <h2>Your healthcare journey</h2>
+    </div>
+
+    <div class="steps">
+        <article><span>01</span><h3>Register</h3><p>Create your patient account.</p></article>
+        <article><span>02</span><h3>Book</h3><p>Choose a doctor and available slot.</p></article>
+        <article><span>03</span><h3>Consult</h3><p>Visit your doctor for consultation.</p></article>
+        <article><span>04</span><h3>Follow Up</h3><p>Access prescriptions and records.</p></article>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <span class="eyebrow">TAKE THE FIRST STEP</span>
+    <h2>Your health deserves the best care.</h2>
+    <p>Book an appointment and connect with our medical team.</p>
+    <a href="{% url 'register' %}" class="btn">Get Started →</a>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <div>
+        <h3>Smart Healthcare</h3>
+        <p>Better care through connected healthcare services.</p>
+    </div>
+
+    <div>
+        <h3>For Patients</h3>
+        <a href="{% url 'register' %}">Register</a>
+        <a href="{% url 'login' %}">Patient Login</a>
+        <a href="#doctors">Find a Doctor</a>
+    </div>
+
+    <div>
+        <h3>Our Hospital</h3>
+        <a href="#departments">Departments</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#services">Our Services</a>
+    </div>
+
+    <div>
+        <h3>Contact</h3>
+        <p>Hospital Road, Your City</p>
+        <p>Emergency: 112</p>
+       
+    </div>
+</footer>
+
+</div>
+
+<script src="{% static 'site.js' %}" defer></script>
+{% endblock %}

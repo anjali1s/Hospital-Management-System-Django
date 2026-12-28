@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<form method="post" class="card login">{% csrf_token %}<h1>Log in</h1>
+<p>One login for patients, doctors and all staff. Your dashboard opens automatically.</p>{{ form.as_p }}
+<input type="hidden" name="next" value="{{ next }}"><button>Log in</button>
+<p>New patient? <a href="{% url 'register' %}">Create an account</a>. Forgot your password? Ask the hospital admin to reset it.</p></form>{% endblock %}

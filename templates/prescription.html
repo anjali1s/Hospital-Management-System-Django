@@ -1,0 +1,51 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'prescription.css' %}">
+<article class="rx">
+  <header class="rx-head">
+
+    <div><h2>✚ Smart Healthcare</h2><p>Multispecialty Hospital</p></div>
+    <div class="rx-doctor"><strong>Dr. {{ a.doctor.user.get_full_name|default:a.doctor.user.username }}</strong><span>{{ a.doctor.department }}</span></div>
+    <link rel="stylesheet" href="{% static 'prescription.css' %}">
+  </header>
+
+  <dl class="rx-patient">
+    <div><dt>Patient</dt><dd>{{ a.patient.user.get_full_name|default:a.patient.user.username }}</dd></div>
+    <div><dt>Patient ID</dt><dd>{{ a.patient.code }}</dd></div>
+    <div><dt>Date of birth</dt><dd>{{ a.patient.date_of_birth|date:"d M Y" }}</dd></div>
+    <div><dt>Gender</dt><dd>{{ a.patient.get_gender_display }}</dd></div>
+    <div><dt>Blood group</dt><dd>{{ a.patient.blood_group|default:"Not provided" }}</dd></div>
+    <div><dt>Prescription</dt><dd>RX-{{ consult.pk }}, {{ consult.created|date:"d M Y" }}</dd></div>
+  </dl>
+
+  <p class="rx-allergy"><strong>Allergies:</strong> {{ consult.allergies }}</p>
+
+  <section class="rx-notes">
+    <div><h3>Complaint</h3><p>{{ consult.complaint|linebreaksbr }}</p></div>
+    <div><h3>Diagnosis</h3><p>{{ consult.diagnosis }}</p></div>
+  </section>
+
+  <div class="rx-symbol" aria-hidden="true">℞</div>
+  <div class="rx-scroll">
+    <table>
+      <thead><tr><th>Medicine</th><th>Dosage</th><th>Route</th><th>Frequency</th><th>Days</th><th>Instructions</th></tr></thead>
+      <tbody>
+        {% for m in consult.medicines.all %}
+        <tr><td><strong>{{ m.name }}</strong></td><td>{{ m.dosage }}</td><td>{{ m.route }}</td><td>{{ m.frequency }}</td><td>{{ m.days }}</td><td>{{ m.instructions|default:"-" }}</td></tr>
+        {% empty %}
+        <tr><td colspan="6">No medicines prescribed.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="rx-advice">
+    <h3>Treatment plan and advice</h3><p>{{ consult.treatment|linebreaksbr }}</p>
+    {% if consult.follow_up %}<p><strong>Follow-up:</strong> {{ consult.follow_up|date:"d M Y" }}</p>{% endif %}
+  </section>
+
+  <footer class="rx-foot">
+    
+    <div class="rx-sign">Doctor’s signature</div>
+  </footer>
+  <button type="button" onclick="window.print()">Print or save as PDF</button>
+</article>

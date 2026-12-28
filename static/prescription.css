@@ -1,0 +1,130 @@
+.rx{max-width:850px;margin:1.5rem auto;padding:2.2rem;background:#fff;color:#061a33;border-radius:20px;border-top:10px solid #0fb5a2;box-shadow:0 24px 60px -28px #0a2e5c66}
+.rx .rx-head{position:static;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:0 0 1rem;background:none;color:inherit;border:0;border-bottom:2px solid #08264a;border-radius:0;height:auto}
+.rx-head h2{margin:0;color:#08264a}.rx-head p{margin:0;color:#4c6585}.rx-doctor{text-align:right}.rx-doctor span{display:block;color:#4c6585}
+.rx .rx-patient{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.2rem 0;padding:1rem;background:#eef6ff;border-radius:14px}
+.rx-patient dt{padding:0;border:0;font-size:.8rem}.rx-patient dd{padding:0;border:0;text-align:left;font-weight:800}
+.rx-allergy{padding:.6rem 1rem;border-left:5px solid #d92d20;background:#fff1f0}
+.rx-notes{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}.rx h3{margin:1rem 0 .2rem;font-size:1rem;color:#1d6ff2}.rx p{margin:.3rem 0;overflow-wrap:anywhere}
+.rx-symbol{margin-top:1rem;font-size:3rem;line-height:1;color:#0fb5a2;font-family:Georgia,serif}
+.rx-scroll{overflow-x:auto}.rx table{width:100%;border-collapse:collapse}.rx th,.rx td{padding:.6rem;text-align:left;vertical-align:top;background:none;border-radius:0;border-bottom:1px solid #d6e6f7}.rx th{border-bottom:2px solid #08264a;color:#08264a}
+.rx-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-top:3.5rem;font-size:.85rem;color:#4c6585}.rx-sign{min-width:220px;padding-top:.4rem;border-top:1px solid #061a33;text-align:center}
+@media(max-width:600px){.rx{padding:1.2rem}.rx .rx-patient{grid-template-columns:1fr 1fr}.rx-notes{grid-template-columns:1fr}.rx-doctor{text-align:left}}
+
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        background: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+    }
+
+    /* Hide everything except prescription */
+    body * {
+        visibility: hidden !important;
+    }
+
+    .rx,
+    .rx * {
+        visibility: visible !important;
+    }
+
+    /* Show prescription */
+    .rx {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 100% !important;
+        max-width: none !important;
+
+        margin: 0 !important;
+        padding: 10px !important;
+
+        background: white !important;
+        color: black !important;
+
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+
+        overflow: visible !important;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Hide print button */
+    .rx button {
+        display: none !important;
+    }
+
+    /* Prescription header */
+    .rx .rx-head {
+        display: flex !important;
+        position: static !important;
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Patient details */
+    .rx .rx-patient {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        background: #eef6ff !important;
+    }
+
+    /* Medicine table */
+    .rx-scroll {
+        overflow: visible !important;
+    }
+
+    .rx table {
+        display: table !important;
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    .rx thead {
+        display: table-header-group !important;
+    }
+
+    .rx tbody {
+        display: table-row-group !important;
+    }
+
+    .rx tr {
+        display: table-row !important;
+        break-inside: avoid !important;
+    }
+
+    .rx th,
+    .rx td {
+        display: table-cell !important;
+        border: 1px solid #ccc !important;
+        padding: 8px !important;
+        color: black !important;
+    }
+
+    .rx h2,
+    .rx h3,
+    .rx p,
+    .rx strong,
+    .rx span,
+    .rx dt,
+    .rx dd {
+        color: black !important;
+    }
+
+    .rx-foot {
+        display: flex !important;
+        break-inside: avoid;
+    }
+}

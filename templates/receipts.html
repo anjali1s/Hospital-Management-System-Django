@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+
+<section class="receipts-page">
+
+    <div class="receipts-heading">
+        
+        <h1>Receipts</h1>
+        <p>Manage and view all recorded payment receipts.</p>
+    </div>
+
+    <div class="card scroll receipts-card">
+        <table>
+            <tr>
+                <th>Receipt</th>
+                <th>Patient</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th></th>
+            </tr>
+
+            {% for p in payments %}
+            <tr>
+                <td>RCPT-{{ p.pk }}</td>
+                <td>{{ p.invoice.appointment.patient }}</td>
+                <td>₹{{ p.amount }}</td>
+                <td>{{ p.method }}</td>
+                <td><a href="{% url 'receipt' p.pk %}">View receipt</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No receipts yet. A receipt appears when a payment is recorded from a completed visit.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

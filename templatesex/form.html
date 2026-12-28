@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>{{ title }}</h1><p>{{ note }}</p>
+<form method="post" class="card">{% csrf_token %}{% if forms %}{% for f in forms %}{{ f.as_p }}{% endfor %}{% else %}{{ form.as_p }}{% endif %}
+<button>{{ title }}</button></form>{% endblock %}

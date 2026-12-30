@@ -44,9 +44,7 @@ Hospital-Management-System-Django/
 ├── config/             # Django project configuration
 ├── hms/                # Main application
 ├── static/             # Static files
-├── staticex/           # Additional static assets
 ├── templates/          # HTML templates
-├── templatesex/        # Additional templates
 ├── manage.py           # Django management script
 ├── requirements.txt    # Python dependencies
 ├── .env.example        # Environment variable example

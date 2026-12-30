@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block body %}
+
+<link rel="stylesheet" href="{% static 'facilities.css' %}">
+<link rel="stylesheet" href="{% static 'site.css' %}">
+
+<main class="facilities-page">
+
+    <!-- HERO SECTION -->
+    <section class="facility-hero">
+        <div class="facility-hero-content">
+            <span class="facility-tag">OUR INFRASTRUCTURE</span>
+            <h1>Advanced Facilities.<br><span>Better Healthcare.</span></h1>
+            <p>
+                Experience quality healthcare supported by modern
+                infrastructure, advanced medical technology and
+                compassionate care.
+            </p>
+
+            <div class="facility-hero-actions">
+                <a href="{% url 'book' %}" class="facility-btn">
+                    Book an Appointment <span>↗</span>
+                </a>
+                <a href="#facility-list" class="facility-text-link">
+                    Explore Facilities ↓
+                </a>
+            </div>
+        </div>
+
+        <div class="facility-hero-image">
+            <img
+                src="{% static 'img/outside.jpg' %}"
+                alt="Modern hospital building">
+            <div class="hero-image-label">
+                <span class="label-dot"></span>
+                <div>
+                    <strong>Modern Healthcare</strong>
+                    <small>Care designed around you</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="facility-intro">
+        <div>
+            <span class="facility-tag">WHY CHOOSE US</span>
+            <h2>Everything you need for<br>better patient care.</h2>
+        </div>
+        <p>
+            Our hospital combines modern medical infrastructure,
+            advanced equipment and dedicated healthcare professionals
+            to provide a comfortable and reliable patient experience.
+        </p>
+    </section>
+
+
+    <!-- FACILITIES -->
+    <section class="facility-list-section" id="facility-list">
+
+        <div class="facility-section-heading">
+            <span class="facility-tag">OUR FACILITIES</span>
+            <h2>Healthcare facilities<br>under one roof.</h2>
+            <p>Explore the infrastructure that supports our patient care.</p>
+        </div>
+
+        <div class="facility-grid">
+
+            <article class="facility-card facility-card-large">
+                <div class="facility-card-image">
+                    <img
+                        src="{% static 'img/roomm.jpg' %}"
+                        alt="Hospital patient room">
+                </div>
+                <div class="facility-card-content">
+                    <span>01 / PATIENT CARE</span>
+                    <h3>Comfortable Patient Rooms</h3>
+                    <p>
+                        Clean and comfortable patient rooms designed
+                        to support recovery, privacy and convenience.
+                    </p>
+                </div>
+            </article>
+
+            <article class="facility-card">
+                <div class="facility-card-image">
+                    <img
+                        src="{% static 'img/icuu.jpg' %}"
+                        alt="Intensive care unit">
+                </div>
+                <div class="facility-card-content">
+                    <span>02 / CRITICAL CARE</span>
+                    <h3>Intensive Care Unit</h3>
+                    <p>
+                        Dedicated critical-care infrastructure for
+                        patients requiring close medical attention.
+                    </p>
+                </div>
+            </article>
+
+            <article class="facility-card">
+                <div class="facility-card-image">
+                    <img
+                        src="{% static 'img/operation.jpg' %}"
+                        alt="Medical operation room">
+                </div>
+                <div class="facility-card-content">
+                    <span>03 / SURGICAL CARE</span>
+                    <h3>Operation Theatres</h3>
+                    <p>
+                        Specialised surgical spaces designed to support
+                        safe and organised medical procedures.
+                    </p>
+                </div>
+            </article>
+
+            <article class="facility-card">
+                <div class="facility-card-image">
+                    <img
+                       src="{% static 'img/img.jpg' %}"
+                        alt="Medical diagnostic equipment">
+                </div>
+                <div class="facility-card-content">
+                    <span>04 / DIAGNOSTICS</span>
+                    <h3>Diagnostic & Imaging</h3>
+                    <p>
+                        Diagnostic infrastructure supporting medical
+                        examinations and patient evaluation.
+                    </p>
+                </div>
+            </article>
+
+            <article class="facility-card">
+                <div class="facility-card-image">
+                    <img
+                         src="{% static 'img/med.jpg' %}"     
+                        alt="Hospital medical equipment">
+                </div>
+                <div class="facility-card-content">
+                    <span>05 / TECHNOLOGY</span>
+                    <h3>Modern Medical Equipment</h3>
+                    <p>
+                        Medical equipment supporting healthcare
+                        professionals in patient monitoring and care.
+                    </p>
+                </div>
+            </article>
+
+            <article class="facility-card">
+                <div class="facility-card-image">
+                    <img
+                        src="{% static 'img/pills.jpg' %}"
+                        alt="Hospital pharmacy">
+                </div>
+                <div class="facility-card-content">
+                    <span>06 / MEDICINES</span>
+                    <h3>Pharmacy Services</h3>
+                    <p>
+                        Medication support to help patients access
+                        prescribed medicines and treatment essentials.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- PATIENT EXPERIENCE -->
+    <section class="facility-experience">
+        <div class="experience-image">
+            <img
+                src="{% static 'img/comf.jpg' %}"
+                alt="Healthcare professional caring for a patient">
+        </div>
+
+        <div class="experience-content">
+            <span class="facility-tag">PATIENT FIRST</span>
+            <h2>Designed around your comfort and care.</h2>
+            <p>
+                From consultation to treatment, our facilities aim
+                to make every step of the healthcare journey more
+                comfortable, organised and accessible.
+            </p>
+
+            <ul>
+                <li><span>✓</span> Patient-focused environment</li>
+                <li><span>✓</span> Modern healthcare infrastructure</li>
+                <li><span>✓</span> Dedicated medical professionals</li>
+                <li><span>✓</span> Convenient appointment process</li>
+            </ul>
+
+            <a href="{% url 'contact' %}" class="facility-btn">
+                Get in Touch <span>↗</span>
+            </a>
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="facility-cta">
+        <span>YOUR HEALTH MATTERS</span>
+        <h2>Take the first step<br>towards better health.</h2>
+        <p>Connect with our healthcare team and schedule your visit.</p>
+        <a href="{% url 'book' %}" class="facility-btn">
+            Book an Appointment ↗
+        </a>
+    </section>
+
+</main>
+
+<script src="{% static 'facilities.js' %}" defer></script>
+
+{% endblock %}

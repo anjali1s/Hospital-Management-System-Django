@@ -1,6 +1,11 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from .models import Consultation, Invoice, MedicalHistory, Medicine, Patient, Payment, User, Vitals
+from .models import (
+    Consultation, Invoice, MedicalHistory, Medicine,
+    Patient, Payment, User, Vitals, ContactMessage
+)
+
 
 class AccountForm(UserCreationForm):
     class Meta:
@@ -31,3 +36,65 @@ InvoiceForm = model_form(Invoice, ["description", "amount"])
 PaymentForm = model_form(Payment, ["amount", "method"])
 
 HistoryForm = model_form(MedicalHistory, ["conditions", "surgeries", "medications", "allergies", "family_history", "habits"])
+
+
+class ContactForm(forms.ModelForm):
+
+    class Meta:
+        model = ContactMessage
+        fields = [
+            "name",
+            "email",
+            "phone",
+            "subject",
+            "message"
+        ]
+
+    def clean_name(self):
+        name = self.cleaned_data["name"].strip()
+
+        if len(name) < 2:
+            raise forms.ValidationError(
+                "Name must contain at least 2 characters."
+            )
+
+        return name
+
+    def clean_phone(self):
+        import re
+
+        phone = self.cleaned_data["phone"].strip()
+
+        if not re.fullmatch(r"\+?[0-9\s()-]{10,16}", phone):
+            raise forms.ValidationError(
+                "Enter a valid phone number."
+            )
+
+        digits = re.sub(r"\D", "", phone)
+
+        if not 10 <= len(digits) <= 15:
+            raise forms.ValidationError(
+                "Phone number must contain 10 to 15 digits."
+            )
+
+        return phone
+
+    def clean_subject(self):
+        subject = self.cleaned_data["subject"].strip()
+
+        if len(subject) < 3:
+            raise forms.ValidationError(
+                "Subject must contain at least 3 characters."
+            )
+
+        return subject
+
+    def clean_message(self):
+        message = self.cleaned_data["message"].strip()
+
+        if len(message) < 10:
+            raise forms.ValidationError(
+                "Message must contain at least 10 characters."
+            )
+
+        return message

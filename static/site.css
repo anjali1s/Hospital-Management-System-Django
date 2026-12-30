@@ -230,3 +230,165 @@ body:not(.app) header nav {
         transition: none;
     }
 }
+
+/* =====================================
+   HERO DOCTOR SEARCH
+===================================== */
+
+.site .top .hero-content .find {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 30px;
+    padding: 1rem 1.1rem;
+    border: 1px solid #ffffff33;
+    border-radius: 22px;
+    background: #ffffff14;
+    backdrop-filter: blur(18px);
+    box-sizing: border-box;
+}
+
+.site .top .hero-content .find > label {
+    display: block;
+    margin-bottom: 12px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Search input and button */
+
+.site .top .hero-content .search-box {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 6px;
+    border: 1px solid #d6e6f7;
+    border-radius: 14px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+/* Input */
+
+.site .top .hero-content .search-box input#finder {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    margin: 0;
+    padding: 0 12px;
+    border: none !important;
+    outline: none !important;
+    border-radius: 9px;
+    background: transparent !important;
+    color: #061a33 !important;
+    font-size: 14px;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+
+.site .top .hero-content .search-box input#finder::placeholder {
+    color: #899da7;
+}
+
+/* =====================================
+   DOCTOR SEARCH - ALIGNMENT FIX
+===================================== */
+
+.site .top .hero-content form.find .search-box {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 110px !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    padding: 6px !important;
+    box-sizing: border-box !important;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.site .top .hero-content form.find .search-box input#finder {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 46px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    color: #061a33 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+
+.site .top .hero-content form.find .search-box button[type="submit"] {
+    display: flex !important;
+    width: 110px !important;
+    min-width: 110px !important;
+    height: 46px !important;
+    margin: 0 !important;
+    padding: 0 12px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    border-radius: 10px !important;
+    background: #1d6ff2 !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    cursor: pointer;
+    box-sizing: border-box !important;
+}
+
+/* =====================================
+   DOCTOR SEARCH RESULT
+===================================== */
+
+.site .search-result-text {
+    display: block;
+    margin: 0 0 22px;
+    padding: 12px 18px;
+    border-left: 4px solid #1d6ff2;
+    border-radius: 8px;
+    background: #eef6ff;
+    color: #08264a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =====================================
+   NO DOCTOR FOUND
+===================================== */
+
+.site #doctors .no-doctors {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 35px 20px;
+    border: 1px dashed #b8cde5;
+    border-radius: 16px;
+    background: #f4f8fd;
+    color: #526574;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .site .top .hero-content form.find .search-box {
+        grid-template-columns: minmax(0, 1fr) 90px !important;
+    }
+
+    .site .top .hero-content form.find .search-box button[type="submit"] {
+        width: 90px !important;
+        min-width: 90px !important;
+        font-size: 12px !important;
+    }
+}

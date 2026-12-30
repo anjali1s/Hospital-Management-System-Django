@@ -1,0 +1,395 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'services.css' %}">
+<link rel="stylesheet" href="{% static 'site.css' %}">
+{% endblock %}
+
+{% block body %}
+
+<div class="services-page">
+
+    <!-- HERO SECTION -->
+    <section class="services-hero">
+        <div class="services-hero-content">
+            <span class="section-tag">OUR HEALTHCARE SERVICES</span>
+
+            <h1>
+                Complete Care for
+                <span>Every Stage of Life.</span>
+            </h1>
+
+            <p>
+                Your health deserves attention, expertise and compassion.
+                Explore our healthcare services designed to support your
+                wellbeing at every step.
+            </p>
+
+            <div class="hero-actions">
+                <a href="{% url 'book' %}" class="service-btn primary-btn">
+                    Book an Appointment
+                    <span>↗</span>
+                </a>
+
+                <a href="#departments" class="service-btn secondary-btn">
+                    Explore Services
+                    <span>↓</span>
+                </a>
+            </div>
+
+            <div class="hero-highlights">
+                <div>
+                    <strong>01</strong>
+                    <span>Expert Consultation</span>
+                </div>
+                <div>
+                    <strong>02</strong>
+                    <span>Patient Focused Care</span>
+                </div>
+                <div>
+                    <strong>03</strong>
+                    <span>Integrated Services</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="services-hero-visual">
+            <div class="hero-image">
+                <img src="{% static 'img/doctor.jpg' %}"
+                     alt="Healthcare professional providing patient care">
+            </div>
+
+            <div class="hero-floating-card">
+                <span class="floating-icon">✚</span>
+                <div>
+                    <strong>Care comes first</strong>
+                    <small>Healthcare with compassion</small>
+                </div>
+            </div>
+
+            <div class="hero-circle circle-one"></div>
+            <div class="hero-circle circle-two"></div>
+        </div>
+    </section>
+
+
+    <!-- INTRODUCTION -->
+    <section class="service-intro">
+        <div>
+            <span class="section-tag">WHAT WE OFFER</span>
+            <h2>Healthcare that puts <span>you first.</span></h2>
+        </div>
+
+        <p>
+            From routine consultations to specialized medical support,
+            our services are designed to make healthcare more accessible,
+            organized and convenient for patients and their families.
+        </p>
+    </section>
+
+
+    <!-- MAIN SERVICES -->
+    <section class="department-section" id="departments">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">MEDICAL DEPARTMENTS</span>
+                <h2>Explore our <span>medical services</span></h2>
+            </div>
+
+            <p>
+                Find the right care through our range of medical
+                departments and healthcare professionals.
+            </p>
+        </div>
+
+        <div class="department-grid">
+
+            <article class="department-card">
+                <div class="department-icon">♡</div>
+                <span class="card-number">01 / MEDICAL</span>
+                <h3>General Medicine</h3>
+                <p>
+                    Medical consultation for common illnesses, general
+                    health concerns, routine checkups and ongoing care.
+                </p>
+                <a href="{% url 'book' %}">Book consultation <span>↗</span></a>
+            </article>
+
+            <article class="department-card featured-department">
+                <div class="department-icon">♡</div>
+                <span class="card-number">02 / HEART CARE</span>
+                <h3>Cardiology</h3>
+                <p>
+                    Heart health assessment, cardiovascular consultations
+                    and guidance for managing heart-related conditions.
+                </p>
+                <a href="{% url 'book' %}">Book consultation <span>↗</span></a>
+            </article>
+
+            <article class="department-card">
+                <div class="department-icon">✚</div>
+                <span class="card-number">03 / CHILD CARE</span>
+                <h3>Pediatrics</h3>
+                <p>
+                    Healthcare support for infants, children and
+                    adolescents, including growth and wellness checkups.
+                </p>
+                <a href="{% url 'book' %}">Book consultation <span>↗</span></a>
+            </article>
+
+            <article class="department-card">
+                <div class="department-icon">⚕</div>
+                <span class="card-number">04 / BONE & JOINT</span>
+                <h3>Orthopedics</h3>
+                <p>
+                    Consultation for bone, joint, muscle and mobility
+                    concerns, including injury-related assessment.
+                </p>
+                <a href="{% url 'book' %}">Book consultation <span>↗</span></a>
+            </article>
+
+            <article class="department-card">
+                <div class="department-icon">✿</div>
+                <span class="card-number">05 / WOMEN'S HEALTH</span>
+                <h3>Gynecology</h3>
+                <p>
+                    Women's health consultations, reproductive health
+                    guidance and routine wellness assessments.
+                </p>
+                <a href="{% url 'book' %}">Book consultation <span>↗</span></a>
+            </article>
+
+            <article class="department-card">
+                <div class="department-icon">◉</div>
+                <span class="card-number">06 / DIAGNOSTIC</span>
+                <h3>Diagnostics</h3>
+                <p>
+                    Diagnostic support and medical investigations to
+                    assist healthcare professionals in patient evaluation.
+                </p>
+                <a href="{% url 'book' %}">Book consultation <span>↗</span></a>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- OTHER HEALTHCARE SERVICES -->
+    <section class="other-services-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-tag">MORE THAN MEDICAL CARE</span>
+                <h2>Support at <span>every step.</span></h2>
+            </div>
+
+            <p>
+                Healthcare involves more than a consultation.
+                We also focus on the services that make the patient journey easier.
+            </p>
+        </div>
+
+        <div class="other-services-grid">
+
+            <article class="other-service-card">
+                <span>01</span>
+                <div class="other-service-icon">⌕</div>
+                <h3>Health Checkups</h3>
+                <p>
+                    Routine health assessments to help patients stay
+                    informed about their general wellbeing.
+                </p>
+            </article>
+
+            <article class="other-service-card">
+                <span>02</span>
+                <div class="other-service-icon">✚</div>
+                <h3>Emergency Support</h3>
+                <p>
+                    Emergency assistance and coordination for patients
+                    requiring urgent medical attention.
+                </p>
+            </article>
+
+            <article class="other-service-card">
+                <span>03</span>
+                <div class="other-service-icon">♧</div>
+                <h3>Nursing Care</h3>
+                <p>
+                    Patient support, vital monitoring and nursing
+                    assistance during the care process.
+                </p>
+            </article>
+
+            <article class="other-service-card">
+                <span>04</span>
+                <div class="other-service-icon">▤</div>
+                <h3>Medical Records</h3>
+                <p>
+                    Organized patient information, consultation details
+                    and medical history management.
+                </p>
+            </article>
+
+            <article class="other-service-card">
+                <span>05</span>
+                <div class="other-service-icon">↻</div>
+                <h3>Follow-up Care</h3>
+                <p>
+                    Continued consultation and follow-up support to
+                    help patients manage their healthcare journey.
+                </p>
+            </article>
+
+            <article class="other-service-card">
+                <span>06</span>
+                <div class="other-service-icon">♧</div>
+                <h3>Pharmacy Support</h3>
+                <p>
+                    Medication-related assistance and prescription
+                    coordination as part of patient care.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- PATIENT JOURNEY -->
+    <section class="patient-journey">
+
+        <div class="journey-heading">
+            <span class="section-tag">SIMPLE & ORGANIZED</span>
+            <h2>Your healthcare journey, <span>made easier.</span></h2>
+            <p>
+                Follow a simple process to connect with healthcare
+                professionals and manage your appointments.
+            </p>
+        </div>
+
+        <div class="journey-steps">
+
+            <div class="journey-step">
+                <div class="step-icon">01</div>
+                <h3>Create Account</h3>
+                <p>Register as a patient to access the healthcare portal.</p>
+            </div>
+
+            <div class="journey-step">
+                <div class="step-icon">02</div>
+                <h3>Book Appointment</h3>
+                <p>Select an available doctor and request an appointment.</p>
+            </div>
+
+            <div class="journey-step">
+                <div class="step-icon">03</div>
+                <h3>Consult Doctor</h3>
+                <p>Attend your consultation and discuss your health concerns.</p>
+            </div>
+
+            <div class="journey-step">
+                <div class="step-icon">04</div>
+                <h3>Continue Care</h3>
+                <p>Access your consultation details and follow-up information.</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="service-faq">
+
+        <div class="faq-intro">
+            <span class="section-tag">NEED TO KNOW?</span>
+            <h2>Frequently asked <span>questions.</span></h2>
+            <p>
+                Find answers to common questions about our healthcare
+                services and appointment process.
+            </p>
+
+            <a href="{% url 'contact' %}" class="faq-contact-link">
+                Still have questions? Contact us ↗
+            </a>
+        </div>
+
+        <div class="faq-list">
+
+            <details class="faq-item">
+                <summary>How can I book a doctor appointment?</summary>
+                <p>
+                    Register or log in to your patient account, open
+                    Book Appointment, select a doctor and available slot,
+                    and submit your appointment request.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I check my appointment status?</summary>
+                <p>
+                    Yes. Log in to your account to view your appointments
+                    and their current status.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I access my medical history?</summary>
+                <p>
+                    Registered patients can use the My Details section
+                    to manage their medical history.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I view my prescriptions?</summary>
+                <p>
+                    Consultation and prescription details can be accessed
+                    through the patient portal when recorded by the doctor.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>How can I contact the hospital?</summary>
+                <p>
+                    Visit our Contact page to find the available contact
+                    information and submit an enquiry.
+                </p>
+            </details>
+
+        </div>
+    </section>
+
+
+    <!-- FINAL CTA -->
+    <section class="services-cta">
+
+        <div>
+            <span class="section-tag">TAKE THE FIRST STEP</span>
+            <h2>Your health matters.<br>We're here to help.</h2>
+            <p>
+                Connect with our healthcare team and take the next step
+                towards organized and accessible healthcare.
+            </p>
+        </div>
+
+        <div class="cta-actions">
+            <a href="{% url 'book' %}" class="service-btn primary-btn">
+                Book Appointment ↗
+            </a>
+            <a href="{% url 'contact' %}" class="service-btn secondary-btn">
+                Contact Us
+            </a>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'services.js' %}" defer></script>
+{% endblock %}

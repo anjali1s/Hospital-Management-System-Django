@@ -28,11 +28,23 @@
             <a href="#departments" class="secondary-btn">Explore Services</a>
         </div>
 
-        <label class="find">
-            Find a doctor or speciality
-            <input type="search" id="finder"
-                   placeholder="Search doctors or departments...">
-        </label>
+      <form method="GET" action="{% url 'dashboard' %}#doctors" class="find">
+
+    <label for="finder">Find a doctor or speciality</label>
+
+    <div class="search-box">
+        <input
+            type="search"
+            id="finder"
+            name="q"
+            value="{{ query|default:'' }}"
+            placeholder="Search doctors or departments..."
+        >
+
+        <button type="submit">Search ↗</button>
+    </div>
+
+</form>
     </div>
 
     <div class="hero-visual">
@@ -114,31 +126,62 @@
 
 <!-- DOCTORS -->
 <section class="wrap" id="doctors">
+
     <div class="section-heading">
         <span class="eyebrow">OUR MEDICAL TEAM</span>
         <h2>Meet our experienced doctors</h2>
         <p>Connect with medical professionals for your care.</p>
     </div>
 
-    <div class="grid">
-        {% for d in doctors %}
-        <article class="card doc" data-doc>
-            <div class="doctor-avatar">
-                {{ d.user.first_name|default:d.user.username|first|upper }}
-            </div>
-            <span class="doctor-label">MEDICAL SPECIALIST</span>
-            <h3>Dr. {{ d.user.get_full_name|default:d.user.username }}</h3>
-            <p>{{ d.department }}</p>
-            <small>Available: {{ d.start|time:"H:i" }} – {{ d.end|time:"H:i" }}</small>
-            <a class="btn" href="{% url 'login' %}">Book Appointment →</a>
-        </article>
-        {% empty %}
-        <p>Doctor profiles will appear once the hospital adds them.</p>
-        {% endfor %}
-    </div>
-    <p id="none" hidden>No doctor matches your search.</p>
-</section>
+    {% if query %}
+        <p class="search-result-text">
+            Search results for "{{ query }}"
+        </p>
+    {% endif %}
 
+    <div class="grid">
+
+        {% for d in doctors %}
+
+            <article class="card doc" data-doc>
+
+                <div class="doctor-avatar">
+                    {{ d.user.first_name|default:d.user.username|first|upper }}
+                </div>
+
+                <span class="doctor-label">MEDICAL SPECIALIST</span>
+
+                <h3>
+                    Dr. {{ d.user.get_full_name|default:d.user.username }}
+                </h3>
+
+                <p>{{ d.department }}</p>
+
+                <small>
+                    Available: {{ d.start|time:"H:i" }} – {{ d.end|time:"H:i" }}
+                </small>
+
+                <a class="btn" href="{% url 'login' %}">
+                    Book Appointment →
+                </a>
+
+            </article>
+
+        {% empty %}
+
+            <div class="no-doctors">
+                {% if query %}
+                    No doctors found matching "{{ query }}".
+                {% else %}
+                    Doctor profiles will appear once the hospital adds them.
+                {% endif %}
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 <!-- FACILITIES -->
 <section class="wrap section-light" id="facilities">
     <div class="section-heading">
@@ -242,8 +285,8 @@
 
     <div>
         <h3>Our Hospital</h3>
-        <a href="#departments">Departments</a>
-        <a href="#facilities">Facilities</a>
+        <a href="{% url 'services' %}">Services</a>
+        <a href="{% url 'facilities' %}">Facilities</a>
         <a href="#services">Our Services</a>
     </div>
 

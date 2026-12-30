@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
 
     <link rel="stylesheet" href="{% static 'app.css' %}">
+    {% block extra_css %}{% endblock %}
     <script src="{% static 'app.js' %}" defer></script>
 </head>
 
@@ -82,12 +83,15 @@
             {% else %}
 
                 <div class="nav-links">
-                    <a href="/#services">Services</a>
-                    <a href="/#facilities">Facilities</a>
-                    <a href="/#doctors">Doctors</a>
-                    <a href="/#contact">Contact</a>
-                    <a href="{% url 'login' %}">Log in</a>
-                    <a href="{% url 'register' %}">Register</a>
+                    <div class="nav-links">
+                   <a href="/">Home</a>
+                   <a href="{% url 'services' %}">Services</a>
+                   <a href="{% url 'services' %}">Services</a>
+                   <a href="{% url 'facilities' %}">Facilities</a>
+                   <a href="/#doctors">Doctors</a>
+                   <a href="{% url 'contact' %}">Contact</a>
+                   <a href="{% url 'login' %}">Log in</a>
+                   <a href="{% url 'register' %}">Register</a>
                 </div>
 
             {% endif %}
@@ -106,6 +110,6 @@
         {% endblock %}
 
     </main>
-
+{% block extra_js %}{% endblock %}
 </body>
 </html>

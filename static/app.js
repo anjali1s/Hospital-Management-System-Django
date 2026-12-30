@@ -29,16 +29,3 @@ if (!still && "IntersectionObserver" in window) {
 };
 
 
-const menuu = document.querySelector('.menu');
-const nav = document.querySelector('header nav');
-
-if (menuu && nav) {
-    menu.addEventListener('click', () => {
-        nav.classList.toggle('open');
-
-        menu.setAttribute(
-            'aria-expanded',
-            nav.classList.contains('open')
-        );
-    });
-}

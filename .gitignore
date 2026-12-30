@@ -1,12 +1,17 @@
-venv/
-.venv/
+# Environment variables
+.env
+.env.*
+
+# Allow example file
+!.env.example
+
+# Python
 __pycache__/
 *.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Database
 db.sqlite3
-.env
-media/
-staticfiles/
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db

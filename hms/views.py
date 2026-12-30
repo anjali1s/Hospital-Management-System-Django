@@ -4,11 +4,11 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import IntegrityError, transaction
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
-from .forms import AccountForm, ConsultForm, HistoryForm, InvoiceForm, Medicines, PatientForm, PaymentForm, VitalsForm
+from .forms import AccountForm, ConsultForm, HistoryForm, InvoiceForm, Medicines, PatientForm, PaymentForm, VitalsForm,  ContactForm
 from .models import ACTIVE, Appointment, Consultation, Doctor, Invoice, MedicalHistory, Patient, Payment
 
 DESK = ("admin", "receptionist")
@@ -184,9 +184,40 @@ def visit(request, pk):
 
 
 def home(request):
+
+    # Redirect logged-in users to their dashboard
     if request.user.is_authenticated:
         return dashboard(request)
-    return render(request, "home.html", {"doctors": Doctor.objects.filter(active=True).select_related("user")})
+
+    # Get search query from URL
+    query = request.GET.get("q", "").strip()
+
+    # Get active doctors
+    doctors = Doctor.objects.filter(
+        active=True,
+        user__is_active=True
+    ).select_related("user").order_by("department")
+
+    # Apply search filter
+    if query:
+        doctors = doctors.filter(
+            Q(user__first_name__icontains=query) |
+            Q(user__last_name__icontains=query) |
+            Q(user__username__icontains=query) |
+            Q(department__icontains=query)
+        )
+
+    # Debugging output in terminal
+    print("Search Query:", query)
+    print("Doctors Found:", doctors.count())
+
+    # Send data to homepage
+    context = {
+        "doctors": doctors,
+        "query": query,
+    }
+
+    return render(request, "home.html", context)
 
 @login_required
 def receipts(request, pk=None):
@@ -213,3 +244,45 @@ def history(request):
         return redirect("history")
     return render(request, "form.html", {"title": "Save medical history", "form": form,
                   "note": "Write details, No, or Unknown. Leave blank if you prefer not to say."})
+
+
+
+
+def services(request):
+    return render(request, "services.html")
+
+
+def facilities(request):
+    return render(request, "facilities.html")
+
+
+
+
+def contact(request):
+
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                "Your message has been sent successfully!"
+            )
+
+            return redirect("contact")
+
+        messages.error(
+            request,
+            "Please correct the errors below."
+        )
+
+    else:
+        form = ContactForm()
+
+    return render(
+        request,
+        "contact.html",
+        {"form": form}
+    )

@@ -26,3 +26,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+// Department click → Doctor search
+document.querySelectorAll("[data-find]").forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        const searchInput = document.querySelector("#finder");
+
+        if (searchInput) {
+            searchInput.value = item.dataset.find;
+        }
+
+    });
+
+});

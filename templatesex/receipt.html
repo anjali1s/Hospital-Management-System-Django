@@ -1,5 +1,0 @@
-{% extends "base.html" %}{% block body %}<article class="card receipt"><h1>Smart Healthcare</h1><h2>Payment receipt RCPT-{{ p.pk }}</h2>
-<dl><dt>Date</dt><dd>{{ p.created }}</dd><dt>Patient</dt><dd>{{ p.invoice.appointment.patient }}</dd><dt>Invoice</dt><dd>INV-{{ p.invoice.pk }}, {{ p.invoice.description }}</dd>
-<dt>Invoice total</dt><dd>₹{{ p.invoice.amount }}</dd><dt>Paid on this receipt</dt><dd>₹{{ p.amount }} by {{ p.method }}</dd><dt>Current balance</dt><dd>₹{{ p.invoice.balance }}</dd>
-<dt>Received by</dt><dd>{{ p.received_by.get_full_name|default:p.received_by.username }}</dd></dl>
-<p>Recorded manually. No online transaction was processed.</p><button onclick="window.print()">Print or save as PDF</button></article>{% endblock %}

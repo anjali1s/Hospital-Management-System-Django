@@ -17,4 +17,7 @@ urlpatterns = [
     path("history/", views.history, name="history"),
     path("book/", views.book, name="book"),
     path("appointment/<int:pk>/<str:status>/", views.change_status, name="status"),
+    path("services/", views.services, name="services"),
+    path("facilities/", views.facilities, name="facilities"),
+    path("contact/", views.contact, name="contact"),
 ]
